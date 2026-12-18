@@ -1,328 +1,245 @@
 @import url('https://fonts.googleapis.com/css2?family=Iceland&display=swap');
-@import "tailwindcss";
+
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
 .Skills {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    background: transparent;
-    color: #fff;
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: transparent;
+  color: #fff;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .Skills-Background {
-    position: absolute !important;
-    top: 0;
-    left: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    background: transparent !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: none;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none;
+}
+
+.Skills-Background * {
+  pointer-events: none !important;
 }
 
 .Skills-Content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 5vh 32px 80px;
-    pointer-events: auto;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 5vh 32px 140px;
 }
 
+/* title never sits on top of the folders */
 .Skills-Content-Title {
-    width: 100%;
-    max-width: 1200px;
-    display: flex;
-    justify-content: center;
-    text-align: center;
-    margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 2rem;
+  pointer-events: none;
 }
 
-.Skills-Content-title .fold-text {
-    font-family: 'Iceland', cursive;
+.Skills-Content-Title * {
+  pointer-events: none !important;
+}
+
+.Skills-Content-Title .fold-text {
+  font-family: 'Iceland', cursive;
 }
 
 .Skills-Content-Body {
-    width: 100%;
-    max-width: 1325px;
-    margin-top: 2vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1325px;
+  margin-top: 2vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
 }
 
+/* ---------- Folder grid ---------- */
 .Skills-Cards-Container {
-    width: 100%;
-    max-width: 1250px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 70px;
-    margin-top: 6vh;
-    position: relative;
-    z-index: 20;
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 2vh;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  column-gap: 120px;
+  row-gap: 70px;               /* bigger vertical gap between rows */
+  overflow: visible;
 }
 
-.Skills-Cards-Container > div {
-    width: 350px;
-    height: 400px;
-    min-width: 0;
-    position: relative;
-    border-radius: 28px;
-    overflow: hidden;
-    background: transparent !important;
+/* One fixed cell per folder: own stacking context, headroom for the pills */
+.Skills-Folder-Cell {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  width: 214px;
+  padding-top: 90px;           /* room above the folder for the floating pills */
+  overflow: visible;
 }
 
-.Skill-Card {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    border-radius: 28px;
-    overflow: hidden;
+/* the open folder (and its pills) sit above every other folder */
+.Skills-Folder-Cell[data-open] {
+  z-index: 40;
 }
 
-.Skill-Card-Body {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 20px;
-    border-radius: 28px;
-    background: transparent;
+.Skills-Cards-Container .folder-float {
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+  font-family: 'Iceland', cursive;
+  touch-action: manipulation;
 }
 
-.Skill-Card-Title {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-family: 'Iceland', cursive !important;
-    font-size: 1.65rem;
-    line-height: 1.2;
-    color: #ffffff !important;
+/* hover bridge is only for trigger="hover"; it blocks clicks with trigger="click" */
+.Skills-Cards-Container .folder-float[data-trigger="click"] .folder-float__items::before {
+  display: none;
 }
 
-.Skill-Card-Description {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+/* Hit-testing: ONLY the trigger button (and open pills) receive pointer events */
+.Skills-Cards-Container .folder-float__folder,
+.Skills-Cards-Container .folder-float__back,
+.Skills-Cards-Container .folder-float__paper,
+.Skills-Cards-Container .folder-float__front,
+.Skills-Cards-Container .folder-float__items {
+  pointer-events: none;
 }
 
-.Skill-Card-Description p {
-    margin: 18px 0 0;
-    padding: 0 20px;
-    text-align: center;
-    font-family: 'Iceland', cursive !important;
-    font-size: 1.2rem;
-    line-height: 1.7;
-    color: #ffffff !important;
+.Skills-Cards-Container .folder-float__trigger {
+  pointer-events: auto;
+  z-index: 5;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-.Skill-Card-Footer {
-    margin-top: auto;
+.Skills-Cards-Container .folder-float__item {
+  pointer-events: none;
 }
 
-.hover-me-text {
-    margin-top: 12px;
-    font-family: 'Iceland', cursive !important;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-    font-weight: normal;
-    color: rgba(255, 255, 255, 0.45) !important;
-    transition: opacity 0.3s ease;
+.Skills-Cards-Container .folder-float[data-open] .folder-float__item {
+  pointer-events: auto;
 }
 
-.Skills-Cards-Container > div:hover .hover-me-text {
-    opacity: 0;
-    pointer-events: none;
+/* folder text */
+.Skills-Cards-Container .folder-float__label {
+  font-family: 'Iceland', cursive;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
+.Skills-Cards-Container .folder-float__sub {
+  font-family: 'Iceland', cursive;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  color: #d6d6d8;
+}
+
+.Skills-Cards-Container .folder-float__item {
+  font-family: 'Iceland', cursive;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Tablet ---------- */
 @media (max-width: 1000px) {
-    .Skills-Cards-Container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 35px;
-    }
+  .Skills-Cards-Container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 60px;
+    row-gap: 70px;
+  }
 }
 
+/* ---------- Mobile ---------- */
 @media (max-width: 650px) {
-    .Skills-Content {
-        width: 100%;
-        min-height: 100vh;
-        padding: 55px 16px 60px;
-        align-items: center;
-    }
+  .Skills-Content {
+    padding: 55px 16px 80px;
+  }
 
-    .Skills-Content-Title {
-        width: 100%;
-        max-width: 100%;
-        margin-bottom: 1.5rem;
-        padding: 0 4px;
-    }
+  .Skills-Content-Title {
+    max-width: 100%;
+    margin-bottom: 1.5rem;
+    padding: 0 4px;
+  }
 
-    .Skills-Content-title .fold-text {
-        font-size: clamp(1.5rem, 4vw, 1.5rem) !important;
-        line-height: 1.05;
-        text-align: center;
-        overflow-wrap: normal;
-        word-break: normal;
-    }
+  .Skills-Content-Title .fold-text {
+    font-size: clamp(1.5rem, 4vw, 1.5rem) !important;
+    line-height: 1.05;
+    text-align: center;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
 
-    .Skills-Content-Body {
-        width: 100%;
-        max-width: 100%;
-        margin-top: 1vh;
-    }
+  .Skills-Content-Body {
+    max-width: 100%;
+    margin-top: 1vh;
+  }
 
-    .Skills-Cards-Container {
-        width: 100%;
-        max-width: 100%;
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 32px;
-        margin-top: 3vh;
-        padding: 0;
-    }
+  .Skills-Cards-Container {
+    grid-template-columns: 1fr;
+    row-gap: 50px;
+  }
 
-    .Skills-Cards-Container > div {
-        width: 100%;
-        max-width: 340px;
-        height: 330px;
-        margin: 0 auto;
-        border-radius: 28px;
-    }
-
-    .Skill-Card {
-        width: 100%;
-        height: 100%;
-        border-radius: 28px;
-    }
-
-    .Skill-Card-Body {
-        width: 100%;
-        height: 100%;
-        padding: 25px 18px;
-        border-radius: 28px;
-    }
-
-    .Skill-Card-Title {
-        width: 100%;
-        font-size: 1.35rem;
-        line-height: 1.2;
-        padding: 0 8px;
-    }
-
-    .Skill-Card-Description {
-        width: 100%;
-        padding: 0 5px;
-    }
-
-    .Skill-Card-Description p {
-        margin-top: 15px;
-        padding: 0 10px;
-        font-size: 1.05rem;
-        line-height: 1.65;
-        text-align: center;
-    }
-
-    .hover-me-text {
-        margin-top: 10px;
-        font-size: 0.8rem;
-        letter-spacing: 0.8px;
-    }
+  .Skills-Folder-Cell {
+    padding-top: 80px;
+  }
 }
 
 @media (max-width: 480px) {
-    .Skills-Content {
-        padding: 45px 14px 50px;
-    }
-
-    .Skills-Content-Title {
-        margin-bottom: 1rem;
-    }
-
-    .Skills-Content-title .fold-text {
-        font-size: clamp(1.5rem, 4vw, 1.5rem) !important;
-        line-height: 1.05;
-    }
-
-    .Skills-Cards-Container {
-        gap: 28px;
-        margin-top: 2vh;
-    }
-
-    .Skills-Cards-Container > div {
-        max-width: 320px;
-        height: 310px;
-    }
-
-    .Skill-Card-Body {
-        padding: 22px 14px;
-    }
-
-    .Skill-Card-Title {
-        font-size: 1.25rem;
-    }
-
-    .Skill-Card-Description p {
-        font-size: 1rem;
-        line-height: 1.6;
-        padding: 0 8px;
-    }
-
-    .hover-me-text {
-        font-size: 0.75rem;
-    }
+  .Skills-Content {
+    padding: 45px 14px 70px;
+  }
 }
 
 @media (max-width: 360px) {
-    .Skills-Content {
-        padding: 40px 12px 45px;
-    }
+  .Skills-Content {
+    padding: 40px 12px 60px;
+  }
 
-    .Skills-Content-title .fold-text {
-        font-size: 1.3rem !important;
-    }
+  .Skills-Content-Title .fold-text {
+    font-size: 1.3rem !important;
+  }
+}
 
-    .Skills-Cards-Container {
-        gap: 25px;
-    }
+.tech-text,
+.tech-text-canvas {
+  pointer-events: none !important;
+}
 
-    .Skills-Cards-Container > div {
-        max-width: 290px;
-        height: 300px;
-    }
-
-    .Skill-Card-Title {
-        font-size: 1.15rem;
-    }
-
-    .Skill-Card-Description p {
-        font-size: 0.95rem;
-        line-height: 1.55;
-    }
+.Skills-Cards-Container {
+  z-index: 60;
 }

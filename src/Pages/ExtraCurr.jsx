@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import Lenis from 'lenis';
 import './ExtraCurr.css';
 import Silk from '../components/Silk';
 import FoldText from "../components/FoldText";
@@ -7,27 +6,6 @@ import { Accordion05 } from "../components/Accordion";
 import DotMatrixText from "../components/DotText";
 
 function ExtraCurr(){
-
-    useEffect(() => {
-    const lenis = new Lenis({
-        duration: 1.2,
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1,
-    });
-    window.lenis = lenis;
-    let rafId;
-    const raf = (time) => {
-        lenis.raf(time);
-        rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-    return () => {
-        cancelAnimationFrame(rafId);
-        lenis.destroy();
-        delete window.lenis;
-    };
-    }, []);
 
     return (
         <section className="ExtraCurr">

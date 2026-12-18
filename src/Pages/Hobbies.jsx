@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import Lenis from 'lenis';
 import './Hobbies.css';
 import Img1 from '../assets/a.jpg';
 import Img2 from '../assets/b.jpg';
@@ -72,27 +71,6 @@ function Hobbies(){
     ],
   }
 ];
-
-    useEffect(() => {
-    const lenis = new Lenis({
-        duration: 1.2,
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1,
-    });
-    window.lenis = lenis;
-    let rafId;
-    const raf = (time) => {
-        lenis.raf(time);
-        rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-    return () => {
-        cancelAnimationFrame(rafId);
-        lenis.destroy();
-        delete window.lenis;
-    };
-    }, []);
 
     return (
         <section className="Hobbies">

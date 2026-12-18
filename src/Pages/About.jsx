@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import Lenis from "lenis";
 import './About.css'
 import  myImg from "../assets/11.jpg" ;
 import Silk from "../components/Silk"
@@ -30,27 +29,6 @@ function About(){
     I've built ML pipelines, optimized LLM-powered services for production, and deployed real-time AI systems at scale. 
     These experiences taught me inference optimization and cross-team collaboration—skills that translate directly to professional environments. 
     Ready to contribute to GenAI & ML systems and grow within a structured team.`;
-
-    useEffect(() => {
-    const lenis = new Lenis({
-        duration: 1.2,
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1,
-    });
-    window.lenis = lenis;
-    let rafId;
-    const raf = (time) => {
-        lenis.raf(time);
-        rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-    return () => {
-        cancelAnimationFrame(rafId);
-        lenis.destroy();
-        delete window.lenis;
-    };
-    }, []);
 
     return (
         <section className="About">

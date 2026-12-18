@@ -1,100 +1,21 @@
-import { Fragment, useEffect } from "react";
-import Lenis from "lenis";
+import { useEffect, useState } from "react";
 import "./Skills.css";
 import Silk from "../components/Silk";
 import FoldText from "../components/FoldText";
-import BorderGlow from "../components/BorderGlow";
-import {
-    CardCurtainReveal,
-    CardCurtainRevealBody,
-    CardCurtainRevealDescription,
-    CardCurtainRevealFooter,
-    CardCurtainRevealTitle,
-    CardCurtain
-} from "../components/CurtainReveal";
+import FolderFloat from "../components/FolderFloat";
 import AnimatedContent from "../components/AnimatedContent";
 
+const FOLDERS = [
+    { label: "Languages", items: ["Python", "Java", "C", "SQL"] },
+    { label: "ML & DL", items: ["Scikit-Learn", "PyTorch", "Numpy", "Pandas", "MatPlotLib"] },
+    { label: "MLOps", items: ["MLFlow", "DVC", "Evidently AI", "Docker"] },
+    { label: "AI", items: ["NLP","Google ADK", "Tool-Calling"] },
+    { label: "Backend", items: ["SpringBoot", "FastAPI", "AsyncIO", "Pydantic"] },
+    { label: "Cloud", items: ["AWS", "Git", "GitHub"] }
+];
+
 function Skills() {
-    useEffect(() => {
-        const lenis = new Lenis({
-            duration: 1.2,
-            smoothWheel: true,
-            wheelMultiplier: 1,
-            touchMultiplier: 1
-        });
-
-        window.lenis = lenis;
-
-        let rafId;
-
-        const raf = (time) => {
-            lenis.raf(time);
-            rafId = requestAnimationFrame(raf);
-        };
-
-        rafId = requestAnimationFrame(raf);
-
-        return () => {
-            cancelAnimationFrame(rafId);
-            lenis.destroy();
-            delete window.lenis;
-        };
-    }, []);
-
-    const skillCategories = [
-        {
-            title: "Programming Languages",
-            skills: ["Python", "Java", "C"]
-        },
-        {
-            title: "Backend & APIs",
-            skills: [
-                "FastAPI",
-                "Spring Boot",
-                "RESTful APIs",
-                "SQLAlchemy",
-                "JDBC",
-                "MySQL",
-                "AWS RDS"
-            ]
-        },
-        {
-            title: "ML & MLOps",
-            skills: [
-                "Scikit-learn",
-                "XGBoost",
-                "PyTorch",
-                "Pandas",
-                "NumPy",
-                "MLflow",
-                "DVC"
-            ]
-        },
-        {
-            title: "AI",
-            skills: [
-                "Google ADK",
-                "LLM Tool Calling"
-            ]
-        },
-        {
-            title: "Cloud & DevOps",
-            skills: [
-                "AWS",
-                "Docker",
-                "Git",
-                "GitHub"
-            ]
-        },
-        {
-            title: "CS Concepts",
-            skills: [
-                "DSA",
-                "OOP",
-                "Operating Systems"
-            ]
-        }
-    ];
+    const [openIdx, setOpenIdx] = useState(null); 
 
     return (
         <section className="Skills">
@@ -140,45 +61,43 @@ function Skills() {
                         delay={0.5}
                     >
                         <div className="Skills-Cards-Container">
-                            {skillCategories.map((category, index) => (
-                                <BorderGlow
-                                    key={index}
-                                    edgeSensitivity={10}
-                                    glowColor="40 80 80"
-                                    backgroundColor="#120F17"
-                                    borderRadius={28}
-                                    glowRadius={80}
-                                    glowIntensity={2}
-                                    coneSpread={45}
-                                    animated={true}
-                                    colors={["#c084fc", "#f472b6", "#38bdf8"]}
+                            {FOLDERS.map((folder, i) => (
+                                <div
+                                    key={folder.label}
+                                    className="Skills-Folder-Cell"
+                                    data-open={openIdx === i ? "" : undefined}
                                 >
-                                    <CardCurtainReveal className="Skill-Card">
-                                        <CardCurtainRevealBody className="Skill-Card-Body">
-                                            <CardCurtainRevealTitle className="Skill-Card-Title">
-                                                {category.title}
-                                                <span className="hover-me-text">
-                                                    (Hover Me)
-                                                </span>
-                                            </CardCurtainRevealTitle>
-
-                                            <CardCurtainRevealDescription className="Skill-Card-Description">
-                                                <p>
-                                                    {category.skills.map((skill, skillIndex) => (
-                                                        <Fragment key={skillIndex}>
-                                                            {skill}
-                                                            {skillIndex < category.skills.length - 1 && <br />}
-                                                        </Fragment>
-                                                    ))}
-                                                </p>
-                                            </CardCurtainRevealDescription>
-
-                                            <CardCurtain className="Skill-Card-Curtain" />
-                                        </CardCurtainRevealBody>
-
-                                        <CardCurtainRevealFooter className="Skill-Card-Footer" />
-                                    </CardCurtainReveal>
-                                </BorderGlow>
+                                    <FolderFloat
+                                        items={folder.items}
+                                        label={folder.label}
+                                        sublabel={`${folder.items.length} Iters`}
+                                        trigger="click"
+                                        closeOnSelect
+                                        physics
+                                        drift={0.5}
+                                        onOpenChange={(isOpen) =>
+                                            setOpenIdx((prev) => (isOpen ? i : prev === i ? null : prev))
+                                        }
+                                        onSelect={(value, index) => console.log(value, index)}
+                                        folderColor="#303034"
+                                        frontColor="#414145"
+                                        paperColor="#94a3b8"
+                                        itemColor="#f5f5f5"
+                                        itemTextColor="#18181b"
+                                        labelColor="#f5f5f5"
+                                        width={200}
+                                        height={148}
+                                        radius={14}
+                                        spread={180}
+                                        lift={26}
+                                        tilt={8}
+                                        flapAngle={34}
+                                        restAngle={16}
+                                        openDuration={520}
+                                        stagger={45}
+                                        bounce={0.3}
+                                    />
+                                </div>
                             ))}
                         </div>
                     </AnimatedContent>

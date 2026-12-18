@@ -5,7 +5,7 @@ import Silk from "./components/Silk";
 import TextType from "./components/TextType";
 import RotatingText from "./components/RotatingText";
 import Terminal from "./components/Terminal";
-import StrokeText from "./components/StrokeText";
+import TechText from "./components/TechText";
 import LineSidebar from "./components/LineSidebar";
 import ShinyText from "./components/ShinyText";
 import About from "./Pages/About";
@@ -26,7 +26,7 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1350); 
+    }, 9500); 
 
     return () => clearTimeout(timer);
   }, []);
@@ -60,7 +60,33 @@ function App() {
   return (
     <section className="App">
       <div className={`App-Loader ${loading ? "" : "loaded"}`}>
-        <StrokeText/>
+         <TechText
+            text="Fine-Tuning Myself"
+             fontWeight={400}
+              fontSize={150}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={6}
+              intro="metrics"
+              introDuration={2.8}
+              clickKick
+              fontFamily="'Iceland', cursive"
+              letterSpacing={-0.03}
+              accentColor="currentColor"
+              reach={200}
+              softness={0.7}
+              lineStyle="solid"
+              strokeWidth={1.25}
+              speed={1}
+              bounce={0.75}
+              selection
+              labels
+              color="currentColor"
+              align="center"
+              draggable={false}
+              sweep
+          />
       </div>
       <div className="App-Background">
         <Silk
@@ -89,7 +115,7 @@ function App() {
             <div className="Intro-about">
               <span className="Intro-about__prefix">I am a</span>
               <RotatingText
-                texts={['Machine Learning Engineer','Gen AI Specialist','Backend Developer','Problem Solver', "Innovator"]}
+                texts={['Cloud & Backend Developer', 'Forward Deployed Engineer','Machine Learning Engineer','Gen AI Specialist']}
                 mainClassName="rotating-tag"
                 staggerFrom="last"
                 initial={{ y: "100%" }}

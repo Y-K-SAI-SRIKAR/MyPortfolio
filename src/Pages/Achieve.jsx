@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import "./Achieve.css";
-import Lenis from "lenis";
 import { FaAws } from 'react-icons/fa';
 import { FaMedal } from "react-icons/fa";
 import Silk from "../components/Silk";
@@ -18,27 +17,6 @@ import AnimatedContent from "../components/AnimatedContent";
 
 
 function Achieve() {
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1
-    });
-    window.lenis = lenis;
-    let rafId;
-    const raf = (time) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-      delete window.lenis;
-    };
-  }, []);
-
   return (
     <section className="Achieve">
       <div className="Achieve-Background">

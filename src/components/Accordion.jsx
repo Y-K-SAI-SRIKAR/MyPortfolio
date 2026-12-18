@@ -31,12 +31,6 @@ const items = [
   },
   {
     id: "5",
-    title: "CodeSpark 2025 Hackathon",
-    content:
-      "Built and integrated IoT and cloud components for a Smart Campus Ecosystem covering AQI monitoring, IoT mesh networking, and an interactive plant dashboard."
-  },
-  {
-    id: "6",
     title: "Core Technical Member",
     content:
       "Implemented A* and RRT path-planning algorithms for obstacle rich autonomous navigation, applying graph traversal, sheuristic search, and complexity-aware design."

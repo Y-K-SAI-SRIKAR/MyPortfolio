@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import Lenis from 'lenis';
 import './Projects.css';
 import Silk from '../components/Silk';
 import FoldText from "../components/FoldText";
@@ -39,27 +38,6 @@ const sampleCategories = [
 ]
 
 function Projects(){
-
-    useEffect(() => {
-    const lenis = new Lenis({
-        duration: 1.2,
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1,
-    });
-    window.lenis = lenis;
-    let rafId;
-    const raf = (time) => {
-        lenis.raf(time);
-        rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-    return () => {
-        cancelAnimationFrame(rafId);
-        lenis.destroy();
-        delete window.lenis;
-    };
-    }, []);
 
     return (
         <section className="Projects">

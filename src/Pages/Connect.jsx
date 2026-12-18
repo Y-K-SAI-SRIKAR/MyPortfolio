@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import Lenis from 'lenis';
 import './Connect.css';
 import * as Icons from 'react-icons/vsc';
 import * as IC from 'react-icons/fa';
@@ -33,27 +32,6 @@ function Connect(){
     { icon: <IC.FaHackerrank size={18} />, label: 'HackerRank', onClick: () => window.open('https://www.hackerrank.com/profile/KL2400080069', '_blank') },
     { icon: <IC.FaInstagram size={18} />, label: 'Instagram', onClick: () => window.open('https://instagram.com/shinazugawa_.22._', '_blank') }
   ];
-
-    useEffect(() => {
-    const lenis = new Lenis({
-        duration: 1.2,
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1,
-    });
-    window.lenis = lenis;
-    let rafId;
-    const raf = (time) => {
-        lenis.raf(time);
-        rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-    return () => {
-        cancelAnimationFrame(rafId);
-        lenis.destroy();
-        delete window.lenis;
-    };
-    }, []);
 
     return (
         <section className="Connect">
@@ -194,7 +172,7 @@ function Connect(){
                 </div>
             </section>
             <div className="Connect-Footer">
-                <TextPath/>
+                <span>© Srikar Yerraguntla 2027 | Last Updated @ Jan 1 2027</span>
             </div>
         </section>
     )

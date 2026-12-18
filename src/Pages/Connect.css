@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Iceland&display=swap');
-@import "tailwindcss";
+
 
 * {
   margin: 0;
@@ -16,6 +16,7 @@
   width: 100%;
   min-height: 100vh;
   background: transparent;
+  padding-bottom: 100px;
   justify-content: space-between;
   color: #fff;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -138,17 +139,24 @@
 }
 
 .Connect-Footer {
-  position: relative; 
+  position: absolute;          /* clipped to the bottom of .Connect (which is position: relative) */
+  bottom: 0;
+  left: 0;
   width: 100%;
-  max-width: 1500px;
+  height: 100px;
   display: flex;
   justify-content: center;
-  align-items: center;
-  pointer-events: none; 
-  height: 140px; 
-  overflow: hidden;
-  align-items: flex-start; 
+  align-items: flex-end;       /* text sits at the very bottom */
+  padding-bottom: 18px;
   pointer-events: none;
+  z-index: 1;
+}
+
+.Connect-Footer span {
+  font-family: 'Iceland', cursive;
+  font-size: 1.4rem;           /* Iceland renders small, so go a bit larger */
+  letter-spacing: 0.05em;
+  color: #d6d6d8;
 }
 
 @media (max-width: 768px) {
