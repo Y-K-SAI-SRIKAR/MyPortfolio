@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Iceland&display=swap');
-@import "tailwindcss";
 
 * {
   margin: 0;
@@ -161,7 +159,7 @@ body::-webkit-scrollbar,
 }
 
 .App-Loader.loaded ~ .Content .App-content {
-  opacity: 1;
+  opacity: 1;                    
   transform: translateY(0);
 }
 
@@ -766,3 +764,9 @@ html.lenis, html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
+.Intro-content .text-type {
+  display: block;
+  min-height: 1.5em;   
+}
+

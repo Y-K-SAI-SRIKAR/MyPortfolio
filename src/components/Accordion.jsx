@@ -40,7 +40,7 @@ const items = [
 export function Accordion05() {
   return (
     <div className="w-full max-w-3xl mr-auto ml-8 md:ml-24">
-      <Accordion type="single" defaultValue="" collapsible className="w-full">
+      <Accordion defaultValue={[]} className="w-full">
         {items.map(item => (
           <AccordionItem
             value={item.id}

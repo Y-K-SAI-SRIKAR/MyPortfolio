@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 const curtainVriants = {
   visible: {
-    clipPath: "polygon(0 0,100% 0,100% 100%,0 100%)",
+    clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
     transition: {
       duration: 0.4,
       ease: ["easeOut", [0.25, 1.5, 0.5, 1]]
