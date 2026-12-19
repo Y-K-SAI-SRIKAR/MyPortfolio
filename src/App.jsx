@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import "./App.css";
 import Lenis from "lenis";
+import Silk from "./components/Silk"
 import TextType from "./components/TextType";
 import RotatingText from "./components/RotatingText";
 import Terminal from "./components/Terminal";
@@ -9,8 +10,6 @@ import LineSidebar from "./components/LineSidebar";
 import ShinyText from "./components/ShinyText";
 import { SVG3D } from "3dsvg";
 
-
-const Silk = lazy(() => import("./components/Silk"));
 const About = lazy(() => import("./Pages/About"));
 const Connect = lazy(() => import("./Pages/Connect"));
 const Achieve = lazy(() => import("./Pages/Achieve"));
@@ -91,9 +90,7 @@ function App() {
       </div>
       {!loading && (
         <div className="App-Background">
-          <Suspense fallback={null}>
             <Silk speed={8.5} scale={1} color="#1c1c1e" noiseIntensity={1.2} rotation={0.45} />
-          </Suspense>
         </div>
       )}
       <section className="Content">
